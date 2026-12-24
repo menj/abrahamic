@@ -304,8 +304,13 @@ function abr_article_pull_sentence( $content ) {
 			if ( ! preg_match( '/^(?!(?:This|These|That|It|He|She|They|Such|Both|Here|His|Her|Their|But|And|So)\b)\p{Lu}[^"\x{201C}\x{201D}:]{60,200}[.?!]$/u', (string) $sentence ) ) {
 				continue;
 			}
-			if ( preg_match( '#<(strong|b)\b[^>]*>(.*?)</\1>#is', $inner, $b ) && false !== strpos( $sentence, html_entity_decode( wp_strip_all_tags( $b[2] ), ENT_QUOTES, 'UTF-8' ) ) ) {
-				$bold[] = $sentence;
+			preg_match_all( '#<(strong|b)\b[^>]*>(.*?)</\1>#is', $inner, $spans );
+			foreach ( $spans[2] as $span ) {
+				$phrase = trim( html_entity_decode( wp_strip_all_tags( $span ), ENT_QUOTES, 'UTF-8' ) );
+				if ( '' !== $phrase && false !== strpos( $sentence, $phrase ) ) {
+					$bold[] = $sentence;
+					break;
+				}
 			}
 			if ( $i >= (int) floor( count( $found[1] ) / 2 ) ) {
 				$plain[] = $sentence;
