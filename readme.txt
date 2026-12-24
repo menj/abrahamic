@@ -672,7 +672,7 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 == Changelog ==
 
 = 2.96.21 - 2026-12-24 =
-* Pull quotes have a new look: a card inside a thin gold frame with two large quotation marks, in your colour scheme.
+* Pull quotes have a new look: italic between two gold lines, with a small diamond and the key phrase marked in gold, in your colour scheme.
 * Every article has a pull quote. The starter articles carry one chosen by hand. An article without a Pullquote block is given a sentence from its own text; add your own block to choose it.
 
 = 2.96.20 - 2026-11-09 =

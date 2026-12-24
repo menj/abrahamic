@@ -850,47 +850,39 @@ details.abr-faq > :not(summary) { padding: 0 24px; color: var(--abr-muted); font
 .abr-prose blockquote p { margin: 0 !important; max-width: none; }
 .abr-prose blockquote cite { display: block; margin-top: 0.7em; font-size: 0.72em; font-style: normal; color: var(--abr-muted); }
 
-/* Pull quotes: the sentence the reader should carry away, on a card inside a
-   thin gold frame that opens for a quotation mark at two corners. Every colour
-   comes from the active scheme, so dark mode and custom schemes follow. */
+/* Pull quotes: the sentence the reader should carry away. Set as the theme sets
+   its turns of thought: between two gold hairlines, a diamond on the first, the
+   words in italic, the key phrase marked in soft gold. Every colour comes from
+   the active scheme, so dark mode and custom schemes follow. */
 .wp-block-pullquote {
-	position: relative; box-sizing: border-box; margin-block: 2.6em !important; margin-inline: 0; padding: 78px 76px !important;
-	border: 0; background: var(--abr-white); color: var(--abr-charcoal); text-align: center;
-	box-shadow: var(--abr-shadow);
+	position: relative; box-sizing: border-box; margin-block: 3em !important; margin-inline: 0; padding: 2.1em 1.2em 1.9em !important;
+	border: 0; border-block: 1px solid color-mix(in srgb, var(--abr-gold) 55%, transparent);
+	background: none; color: var(--abr-navy); text-align: center;
+}
+.wp-block-pullquote::before {
+	content: ""; position: absolute; top: -6px; left: calc(50% - 5.5px); width: 9px; height: 9px;
+	border: 1px solid var(--abr-gold); background: var(--abr-ivory); transform: rotate(45deg);
 }
 .wp-block-pullquote blockquote {
-	position: static; margin: 0 !important; padding: 0; border: 0;
-	font-family: var(--abr-font); font-size: 1.15em; font-style: normal; line-height: 1.65; color: inherit;
+	margin: 0 auto !important; padding: 0; border: 0; max-width: 34em;
+	font-family: var(--abr-font); font-size: 1.34em; font-style: italic; line-height: 1.55; color: inherit;
 }
 .wp-block-pullquote p {
 	margin: 0 !important; max-width: none; font-size: 1em; line-height: inherit;
-	text-align: center !important; hyphens: manual; text-wrap: pretty;
+	text-align: center !important; text-align-last: center !important; hyphens: manual; text-wrap: balance;
 }
-.wp-block-pullquote strong { color: var(--abr-navy); }
-.wp-block-pullquote cite { display: block; margin-top: 1em; font-size: 0.8em; font-style: normal; text-transform: none; color: var(--abr-muted); }
-/* The frame: top and right in one piece, left and bottom in the other. */
-.wp-block-pullquote::before, .wp-block-pullquote::after {
-	content: ""; position: absolute; pointer-events: none; border: 0 solid var(--abr-gold);
+.wp-block-pullquote strong {
+	font-weight: 400; background: linear-gradient(transparent 64%, color-mix(in srgb, var(--abr-gold) 28%, transparent) 64%);
+	-webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.wp-block-pullquote::before { inset: 30px 30px 78px 78px; border-width: 1px 1px 0 0; }
-.wp-block-pullquote::after { inset: 78px 78px 30px 30px; border-width: 0 0 1px 1px; }
-/* The two marks, drawn from one shape; the closing one is turned half way round. */
-.wp-block-pullquote blockquote::before, .wp-block-pullquote blockquote::after {
-	content: ""; position: absolute; width: 28px; height: 23px; background: var(--abr-gold);
-	-webkit-mask: url("../images/quote-mark.svg") center / contain no-repeat;
-	mask: url("../images/quote-mark.svg") center / contain no-repeat;
+.wp-block-pullquote :lang(ar) { font-style: normal; }
+.wp-block-pullquote cite {
+	display: block; margin-top: 1.1em; font-size: 0.6em; font-style: normal;
+	letter-spacing: 0.16em; text-transform: uppercase; color: var(--abr-muted);
 }
-.wp-block-pullquote blockquote::before { top: 22px; left: 32px; }
-.wp-block-pullquote blockquote::after { right: 32px; bottom: 22px; transform: rotate(180deg); }
 @media (max-width: 600px) {
-	.wp-block-pullquote { padding: 60px 30px !important; }
-	.wp-block-pullquote::before { inset: 22px 12px 58px 56px; }
-	.wp-block-pullquote::after { inset: 58px 56px 22px 12px; }
-	.wp-block-pullquote blockquote::before { top: 14px; left: 16px; }
-	.wp-block-pullquote blockquote::after { right: 16px; bottom: 14px; }
-}
-@media (forced-colors: active) {
-	.wp-block-pullquote blockquote::before, .wp-block-pullquote blockquote::after { background: CanvasText; }
+	.wp-block-pullquote { padding: 1.7em 0 1.5em !important; }
+	.wp-block-pullquote blockquote { font-size: 1.2em; }
 }
 
 /* How to cite the page. */
