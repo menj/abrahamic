@@ -2,6 +2,17 @@
 
 All notable changes to the Abrahamic theme are recorded here. The format follows Keep a Changelog, and the project uses Semantic Versioning. Version locations are listed in `ssot.md`, section 3.
 
+## [2.96.21] - 2026-12-24
+
+New pull quotes, at least one per article. Seed version 111 to 112. No feature removed, no identifier renamed.
+
+### Changed
+- Pull quotes sit in italic between two gold hairlines, with a small diamond and a soft gold marker under the key phrase, in the active colour scheme, light or dark. Quote blocks and verse quotations look as before.
+
+### Added
+- A Pullquote block in each of the 71 starter articles, a sentence taken word for word from its own text.
+- An article without a Pullquote block is given one from its own text when it is shown. Nothing is saved to the post.
+
 ## [2.96.20] - 2026-11-09
 
 Starter content follows the bundle, safely. No feature removed, no option key renamed.
