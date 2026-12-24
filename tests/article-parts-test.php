@@ -147,7 +147,8 @@ abr_test_check( false !== strpos( $out, "<figure class=\"wp-block-pullquote\"><b
 abr_test_check( $out === abr_article_add_pullquote( $out ), 'a text with a pull quote is left alone' );
 abr_test_check( $a === abr_article_pull_sentence( "<p><strong>first sentence</strong> no.</p><p><strong>The first</strong>" . substr( $a, 9 ) . "</p><p>$b</p>" ), 'a sentence with bold text is preferred' );
 abr_test_check( '' === abr_article_pull_sentence( "<blockquote><p>$a</p></blockquote><ul><li><p>$a</p></li></ul><p class=\"abr-toc__title\">$a</p>" ), 'quotations, lists and labels are never quoted' );
-abr_test_check( '' === abr_article_pull_sentence( '<p>He said that "this quoted matter" is long enough to be picked but must not be picked.</p><p>This one leans on the sentence before it, so it cannot stand alone as a quotation.</p>' ), 'quoted and dependent sentences are skipped' );
+abr_test_check( '' === abr_article_pull_sentence( '<p>He said that "this quoted matter" is long enough to be picked but must not be picked.</p>' ), 'quoted sentences are never picked' );
+abr_test_check( 'This one is the only sentence.' === abr_article_pull_sentence( '<p>This one is the only sentence.</p>' ), 'a dependent or short sentence serves when there is no better one' );
 
 echo $fail ? "$fail of $count checks failed\n" : "All $count checks passed\n";
 exit( $fail ? 1 : 0 );

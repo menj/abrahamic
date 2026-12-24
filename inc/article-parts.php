@@ -281,7 +281,8 @@ function abr_article_insert_mid( $html, $aside ) {
  * The sentence to set as a pull quote when the writer has placed none: the
  * first one carrying bold text, otherwise the first from the middle of the
  * article onwards. Only whole sentences of plain body paragraphs count, and
- * never one with a quotation in it or one that leans on the sentence before.
+ * never one with a quotation in it. A second, looser pass takes a shorter,
+ * longer or dependent sentence when the article has no better one.
  *
  * @param string $content Rendered text.
  * @return string Plain text, or an empty string.
@@ -292,10 +293,14 @@ function abr_article_pull_sentence( $content ) {
 	preg_match_all( '#<p(?:\s+class="wp-block-paragraph")?>(.*?)</p>#is', $body, $found );
 	$plain = array();
 	$bold  = array();
+	$loose = array();
 	foreach ( $found[1] as $i => $inner ) {
 		$inner = (string) preg_replace( '#<sup\b.*?</sup>#is', '', $inner );
 		$text  = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) );
 		foreach ( (array) preg_split( '/(?<=[.?!])\s+(?=\p{Lu})/u', $text ) as $sentence ) {
+			if ( preg_match( '/^\\p{Lu}[^"\\x{201C}\\x{201D}:]{20,300}[.?!]$/u', (string) $sentence ) ) {
+				$loose[] = $sentence;
+			}
 			if ( ! preg_match( '/^(?!(?:This|These|That|It|He|She|They|Such|Both|Here|His|Her|Their|But|And|So)\b)\p{Lu}[^"\x{201C}\x{201D}:]{60,200}[.?!]$/u', (string) $sentence ) ) {
 				continue;
 			}
@@ -307,7 +312,7 @@ function abr_article_pull_sentence( $content ) {
 			}
 		}
 	}
-	return (string) ( $bold[0] ?? $plain[0] ?? '' );
+	return (string) ( $bold[0] ?? $plain[0] ?? $loose[0] ?? '' );
 }
 
 /**

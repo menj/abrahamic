@@ -4,7 +4,7 @@ All notable changes to the Abrahamic theme are recorded here. The format follows
 
 ## [2.96.21] - 2026-12-24
 
-New pull quotes, at least one in every article. Seed version 111 to 112. No feature removed, no identifier renamed.
+New pull quotes, at least one per article. Seed version 111 to 112. No feature removed, no identifier renamed.
 
 ### Changed
 - Pull quotes sit in italic between two gold hairlines, with a small diamond and a soft gold marker under the key phrase, in the active colour scheme, light or dark. Quote blocks and verse quotations look as before.
