@@ -4,7 +4,7 @@ WordPress child theme of Twenty Twenty-Five for [abrahamic-religions.com](https:
 
 | | |
 |---|---|
-| Version | 2.96.20 |
+| Version | 2.96.21 |
 | Licence | GNU GPL v3 or later; the full text is in `LICENSE` |
 | Type | Child theme of Twenty Twenty-Five |
 | Requires | WordPress 6.7, PHP 7.4, Twenty Twenty-Five installed |
@@ -48,7 +48,7 @@ On a network the main site writes the files, since every site shares `wp-content
 ## Installation
 
 1. Install Twenty Twenty-Five.
-2. Upload `abrahamic-2.96.20.zip` and activate **Abrahamic**. The starter content seeder populates the site on activation.
+2. Upload `abrahamic-2.96.21.zip` and activate **Abrahamic**. The starter content seeder populates the site on activation.
 3. Configure Appearance > Theme Options, including the Search tab.
 4. Submit `/wp-sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
@@ -56,7 +56,7 @@ WP-CLI:
 
 ```
 wp theme install twentytwentyfive
-wp theme install abrahamic-2.96.20.zip --activate
+wp theme install abrahamic-2.96.21.zip --activate
 wp eval 'echo count( get_option( "abr_seeded_slugs" ) );'   # runs the deferred activation hook, then reports
 ```
 
@@ -92,7 +92,7 @@ functions.php
  ├─ inc/search.php          Search index, spelling variants, relevance, /search/{term}/
  ├─ inc/unlist.php          Unlisted posts and pages
  ├─ inc/progress.php        Reading progress bar
- ├─ inc/article-parts.php   In short box, mid-article next step, review note, table regions
+ ├─ inc/article-parts.php   In short box, pull quote, mid-article next step, review note, table regions
  ├─ inc/lead-list.php       Lead and list above the Journal and archive grids (abr_lead_list, abrahamic/lead-list)
  ├─ inc/login.php           Themed login screen, private login address
  ├─ inc/diagrams.php        [abr_diagram] SVG drawings
@@ -151,7 +151,7 @@ functions.php
 | `admin_enqueue_scripts` | `abr_seo_editor_assets` | Description counter on the editor screens |
 | `wp_enqueue_scripts`, `script_loader_tag` | `abr_seo_analytics`, `abr_seo_analytics_tag` | Google Analytics 4 |
 | `template_redirect` (priority 5) | `abr_legacy_redirect` | 301s from earlier addresses |
-| `the_content` (priority 12) | closure in `inc/article-parts.php` | The "In short" box at the top of an article and the next step before its third section |
+| `the_content` (priority 12) | closure in `inc/article-parts.php` | The "In short" box at the top of an article, a pull quote where the text has none, and the next step before its third section |
 | `render_block_core/table` | closure in `inc/article-parts.php` | A table in an article becomes a focusable region named by its caption |
 | `add_meta_boxes_post`, `save_post_post` | `abr_article_meta_box` | The Key points and review box (`_abr_takeaways`, `_abr_reviewed`) |
 | `the_content` (priority 30) | `abr_ctx_filter` | Contextual links to inner pages here and on the sister sites, after blocks, texturising and shortcodes |
@@ -341,7 +341,7 @@ Set these in `wp-config.php`, above the line that loads WordPress. Each is optio
 | `ABR_HIDE_LOGIN` | `false` switches the private login address off, for when it is lost |
 | `ABR_SPAM_THRESHOLD`, `ABR_TITLE_MAX`, `ABR_DESCRIPTION_MAX`, `ABR_TAG_MIN_POSTS` | Defined only when not already set: spam score at which a post is held (3), title length (59), description length (129), articles a tag page needs before it is indexed (3) |
 
-Fixed in code: `ABR_VERSION`, `ABR_DIR`, `ABR_URI`, `ABR_OPTIONS_SLUG`, `ABR_SEED_VERSION` (110), `ABR_PERMALINK_STRUCTURE` (`/journal/%postname%/`), `ABR_CATEGORY_BASE` (`journal/topics`), `ABR_TAG_BASE` (`journal/tags`), `ABR_PRIMARY_NAV_MAX` (5), `ABR_NAV_CHILDREN_MAX` (10), `ABR_SECONDARY_NAV_MAX` (8), `ABR_LISTING_PER_PAGE` (12), `ABR_FURTHER_MAX` (6), `ABR_CTX_SITE`, and the security option names `ABR_SEC_*`.
+Fixed in code: `ABR_VERSION`, `ABR_DIR`, `ABR_URI`, `ABR_OPTIONS_SLUG`, `ABR_SEED_VERSION` (112), `ABR_PERMALINK_STRUCTURE` (`/journal/%postname%/`), `ABR_CATEGORY_BASE` (`journal/topics`), `ABR_TAG_BASE` (`journal/tags`), `ABR_PRIMARY_NAV_MAX` (5), `ABR_NAV_CHILDREN_MAX` (10), `ABR_SECONDARY_NAV_MAX` (8), `ABR_LISTING_PER_PAGE` (12), `ABR_FURTHER_MAX` (6), `ABR_CTX_SITE`, and the security option names `ABR_SEC_*`.
 
 ## .htaccess
 
@@ -366,7 +366,7 @@ php bin/build-error-pages.php                       # rebuild errors/*.html
 for t in tests/*.php; do php "$t" || exit 1; done   # every test, each exits non-zero on a failure
 find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null   # non-zero on any syntax error
 for f in assets/js/*.js; do node --check "$f" || exit 1; done
-git archive --format=zip --prefix=abrahamic/ -o abrahamic-2.96.20.zip HEAD   # after the release is committed
+git archive --format=zip --prefix=abrahamic/ -o abrahamic-2.96.21.zip HEAD   # after the release is committed
 ```
 
 Every script in `tests/` and `bin/` exits at once unless PHP runs it from the command line. The tests replace WordPress with small stubs, so they need only PHP.

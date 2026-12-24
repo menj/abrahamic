@@ -3,7 +3,7 @@ Contributors: abrahamic
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.96.20
+Stable tag: 2.96.21
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -223,6 +223,9 @@ The security tools keep two records in the database. The spam log holds the last
 The Theme Options screen remembers the last tab you opened in the browser's session storage. It is gone when the tab closes.
 
 == Upgrade Notice ==
+
+= 2.96.21 =
+Replace the theme files. Every article gains a pull quote; starter items you edited keep your text.
 
 = 2.96.20 =
 Replace the theme files. Open Theme Options, Tools: starter items you edited are listed there with a diff.
@@ -667,6 +670,10 @@ Page and article addresses move into sections. Earlier addresses redirect automa
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way.
 
 == Changelog ==
+
+= 2.96.21 - 2026-12-24 =
+* Pull quotes have a new look: a card inside a thin gold frame with two large quotation marks, in your colour scheme.
+* Every article has a pull quote. The starter articles carry one chosen by hand. An article without a Pullquote block is given a sentence from its own text; add your own block to choose it.
 
 = 2.96.20 - 2026-11-09 =
 * Starter content follows the bundle, safely. A starter page or article you edited is never overwritten, whichever choice you made. Tools lists it with the differences, and you take the new text or keep yours.

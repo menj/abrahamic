@@ -4,7 +4,7 @@ This file is authoritative for identity, naming, structure, design tokens, break
 
 | Field | Value |
 |---|---|
-| Current version | **2.96.20** |
+| Current version | **2.96.21** |
 | Release date | 2026-11-09 |
 | Status | Stable |
 
@@ -117,7 +117,7 @@ abrahamic/
 │   ├── search.php         Search index, relevance, readable search addresses
 │   ├── unlist.php         Unlisted posts and pages (port of Unlist Posts & Pages)
 │   ├── progress.php       Reading progress bar (port of Reading Progress Bar)
-│   ├── article-parts.php  In short box, mid-article next step, review note, table regions
+│   ├── article-parts.php  In short box, pull quote, mid-article next step, review note, table regions
 │   ├── quran-text.php     Maps Tanzil-encoded verse text to the KFGQPC face's encoding at render time
 │   ├── security.php       Security tab: remote-publishing locks, spam gate, 410 Gone, root .htaccess sections, reports (section 13b)
 │   ├── security-detector.php  Gambling spam score, plain PHP (tests/security-detector-test.php)
@@ -339,7 +339,8 @@ Topics are categories: they carry descriptions, appear as chips on listings and 
 | Header | `.abr-article-head` on `single.html`: a full-width dark panel carrying breadcrumbs, topics, title, standfirst, a short gold rule and the byline. The rule is a block sharing the measure with a 96px bar inside, so it starts on the text edge |
 | Opening letter | A raised initial on the first paragraph, with a gold hairline beneath. `::first-letter` accepts neither `transform` nor `clip-path`, so the diamond of the reference design is not attempted |
 | Section marks | A small gold diamond above each `h2` in an article, excluding the notes heading |
-| Pull quotes | Blockquotes set in italic at 1.28em with a gold left rule |
+| Pull quotes | The core Pullquote block: centred text on a `--abr-white` card, a 1px gold frame open at the top left and bottom right for two quotation marks (`assets/images/quote-mark.svg`, used as a mask), bold phrase in navy. Every article has at least one. Starter articles carry a sentence chosen by hand, word for word from the body. An article without the block is given one at render time (`abr_article_add_pullquote()`): a sentence with bold text, else one from the second half; never a sentence with a quotation mark or colon, or one opening on a pronoun or conjunction |
+| Quotations | The Quote block and `.abr-verse`: italic at 1.28em with a gold left rule |
 | Citation | `[abr_citation]` prints a bordered "Cite this page" box with title, site, year and address, and a Copy button handled in `theme.js` |
 | References | Two columns from 900px, with items kept whole |
 | In short | `[abr_answer_box]` (`inc/article-parts.php`) opens the text with the key points from `_abr_takeaways`; on by `article_answer`. When it shows, the Article's `speakable` adds `.abr-answer` |
@@ -572,7 +573,7 @@ The theme populates the site itself, following the seeder pattern used in the Mu
 
 | Stored | Type | Purpose |
 |---|---|---|
-| `ABR_SEED_VERSION` | constant | Current seed version (110) |
+| `ABR_SEED_VERSION` | constant | Current seed version (112) |
 | `abr_seed_photos` | option | Bundled photograph name to media library attachment ID |
 | `_abr_seed_photo` | post meta | The photograph the seeder set as this article's featured image |
 | `abr_seeded_slugs` | option, not autoloaded | Tombstone list: key => timestamp |
@@ -790,6 +791,7 @@ Used: Article, Breadcrumb, Organization. Not applicable to this site's content: 
 
 | Date | Version | Decision | Reason |
 |---|---|---|---|
+| 2026-12-24 | 2.96.21 | Pull quotes take the framed card with two quotation marks, in the theme colours; every article has at least one | The owner supplied the reference design and asked that an article have at least one pull quote. |
 | 2026-11-09 | 2.96.20 | Starter content follows the bundle safely: fingerprints, an edited item is never overwritten and is listed with a diff, dropped items go to the Trash only if untouched, a supersedes map retires an old item behind a 301 | The owner asked that new material supersede old material and that edits never be lost silently. |
 | 2026-11-09 | 2.96.19 | The Bible page names the Jerusalem synod of 1672 and the New Testament lists; the generic PayPal link leaves the Donate and Thank-you pages; one four-faith article on scripture is scheduled for 2027-01-05 | Davidson (1877) shows the Greek church confirmed its longer list in 1672, and donations go only to the site's own PayPal link. |
 | 2026-11-09 | 2.96.18 | Donations go only to the site's PayPal.me link, in US dollars only; no other provider, currency, per-post or campaign link | Owner instruction, relayed 2026-11-09; the link is fixed in code and shown read-only |

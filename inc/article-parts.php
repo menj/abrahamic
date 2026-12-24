@@ -7,7 +7,8 @@
  *   [abr_answer_box]    "In short": the key points near the top, from the Key
  *                       points and review box or from summary="" points="".
  *   the_content 12      the answer box before the text, and the mid-article
- *                       next step before the third section.
+ *                       next step before the third section. An article with
+ *                       no Pullquote block is given one from its own text.
  *   [abr_last_reviewed] the review note, styled like the Citation box.
  *   render_block        tables scroll as named regions on a phone.
  *
@@ -276,13 +277,74 @@ function abr_article_insert_mid( $html, $aside ) {
 	return substr( $html, 0, $at ) . $aside . substr( $html, $at );
 }
 
+/**
+ * The sentence to set as a pull quote when the writer has placed none: the
+ * first one carrying bold text, otherwise the first from the middle of the
+ * article onwards. Only whole sentences of plain body paragraphs count, and
+ * never one with a quotation in it or one that leans on the sentence before.
+ *
+ * @param string $content Rendered text.
+ * @return string Plain text, or an empty string.
+ */
+function abr_article_pull_sentence( $content ) {
+	// Quotations, boxes, lists and tables are not the article's own running text.
+	$body = (string) preg_replace( '#<(blockquote|aside|figure|details|table|ul|ol|nav)\b.*?</\1>#is', '', (string) $content );
+	preg_match_all( '#<p(?:\s+class="wp-block-paragraph")?>(.*?)</p>#is', $body, $found );
+	$plain = array();
+	$bold  = array();
+	foreach ( $found[1] as $i => $inner ) {
+		$inner = (string) preg_replace( '#<sup\b.*?</sup>#is', '', $inner );
+		$text  = trim( html_entity_decode( wp_strip_all_tags( $inner ), ENT_QUOTES, 'UTF-8' ) );
+		foreach ( (array) preg_split( '/(?<=[.?!])\s+(?=\p{Lu})/u', $text ) as $sentence ) {
+			if ( ! preg_match( '/^(?!(?:This|These|That|It|He|She|They|Such|Both|Here|His|Her|Their|But|And|So)\b)\p{Lu}[^"\x{201C}\x{201D}:]{60,200}[.?!]$/u', (string) $sentence ) ) {
+				continue;
+			}
+			if ( preg_match( '#<(strong|b)\b[^>]*>(.*?)</\1>#is', $inner, $b ) && false !== strpos( $sentence, html_entity_decode( wp_strip_all_tags( $b[2] ), ENT_QUOTES, 'UTF-8' ) ) ) {
+				$bold[] = $sentence;
+			}
+			if ( $i >= (int) floor( count( $found[1] ) / 2 ) ) {
+				$plain[] = $sentence;
+			}
+		}
+	}
+	return (string) ( $bold[0] ?? $plain[0] ?? '' );
+}
+
+/**
+ * Give an article without a Pullquote block one, before its second section, or
+ * half way through when it has fewer.
+ *
+ * @param string $content Rendered text.
+ * @return string
+ */
+function abr_article_add_pullquote( $content ) {
+	$content = (string) $content;
+	if ( false !== strpos( $content, 'wp-block-pullquote' ) ) {
+		return $content;
+	}
+	$sentence = abr_article_pull_sentence( $content );
+	if ( '' === $sentence ) {
+		return $content;
+	}
+	$quote = '<figure class="wp-block-pullquote"><blockquote><p>' . esc_html( $sentence ) . '</p></blockquote></figure>';
+	if ( preg_match_all( '#<h2(?![^>]*(?:abr-notes-title|abr-answer__title))[\s>]#i', $content, $heads, PREG_OFFSET_CAPTURE ) && count( $heads[0] ) > 1 ) {
+		$at = (int) $heads[0][1][1];
+	} elseif ( preg_match_all( '#</p>#i', $content, $ends, PREG_OFFSET_CAPTURE ) ) {
+		$at = (int) $ends[0][ intdiv( count( $ends[0] ) - 1, 2 ) ][1] + 4;
+	} else {
+		return $content;
+	}
+	return substr( $content, 0, $at ) . $quote . substr( $content, $at );
+}
+
 add_filter(
 	'the_content',
 	static function ( $content ) {
 		if ( ! abr_article_is_main() ) {
 			return $content;
 		}
-		$post = abr_article_post();
+		$post    = abr_article_post();
+		$content = abr_article_add_pullquote( $content );
 		if ( abr_get_option( 'article_mid_next' ) ) {
 			$content = abr_article_insert_mid( $content, abr_article_next_step( $post, $content ) );
 		}
