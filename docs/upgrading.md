@@ -13,6 +13,10 @@ This file covers upgrade steps between releases, the planned roadmap, technical 
 
 ---
 
+## Upgrading from 2.96.22 to 2.96.23
+
+Replace the theme files. The seed version rises from 112 to 113, so the next admin page load refreshes the Islam page, the FAQ and three articles, unless you edited them. For one you edited, open Theme Options, Tools to compare it with the new text.
+
 ## Upgrading from 2.96.21 to 2.96.22
 
 Replace the theme files. Nothing else to do.

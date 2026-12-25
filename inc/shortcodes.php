@@ -128,7 +128,7 @@ add_shortcode(
 		$mark  = 'text' !== $style ? abr_logo_mark() : '';
 		$words = '';
 		if ( 'mark' !== $style || '' === $mark ) {
-			$words = '<span class="abr-logo__words"><span class="abr-logo__main">' . esc_html( $main ) . '</span>'
+			$words = '<span class="abr-logo__words"><span class="abr-logo__main">' . esc_html( $main ) . '</span> '
 				. ( '' !== $sub ? '<span class="abr-logo__sub">' . esc_html( $sub ) . '</span>' : '' ) . '</span>';
 		}
 		return sprintf(
