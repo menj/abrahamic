@@ -2,6 +2,18 @@
 
 All notable changes to the Abrahamic theme are recorded here. The format follows Keep a Changelog, and the project uses Semantic Versioning. Version locations are listed in `ssot.md`, section 3.
 
+## [2.96.23] - 2026-12-25
+
+Seed version 112 to 113. No feature removed, no identifier renamed.
+
+### Fixed
+- `page:islam` and `post:paul-and-peter-two-missions` each carried a paragraph block that was opened and never closed, so the editor put everything after it inside that block. The page looked right to visitors.
+- `page:faq`, `post:what-the-quran-says-about-the-bible` and `post:muhammad-in-the-bible` link straight to `/reference/comparisons/islamic-dilemma/` in place of the old `/journal/` address, which redirects. One sentence that linked to it twice now links once.
+- The two words of the header logo have a space between them in the markup, so its visible text matches its label (WCAG 2.5.3). It looks the same.
+
+### Added
+- `tests/seed-content-test.php`: every block in the starter content is closed, and every starter article has a pull quote.
+
 ## [2.96.22] - 2026-12-25
 
 No feature removed, no identifier renamed. Seed version unchanged.

@@ -3,7 +3,7 @@ Contributors: abrahamic
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.96.22
+Stable tag: 2.96.23
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -223,6 +223,9 @@ The security tools keep two records in the database. The spam log holds the last
 The Theme Options screen remembers the last tab you opened in the browser's session storage. It is gone when the tab closes.
 
 == Upgrade Notice ==
+
+= 2.96.23 =
+Replace the theme files. The next admin page load refreshes five starter items, unless you edited them.
 
 = 2.96.22 =
 Replace the theme files. Corrects the size of pull quotes, which were far too large in 2.96.21.
@@ -673,6 +676,11 @@ Page and article addresses move into sections. Earlier addresses redirect automa
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way.
 
 == Changelog ==
+
+= 2.96.23 - 2026-12-25 =
+* The Islam page and the article on Paul and Peter open properly in the editor. A stray block had swallowed the text after it.
+* Links to the Islamic Dilemma go straight to its page.
+* Voice control and screen readers read the header logo as two words.
 
 = 2.96.22 - 2026-12-25 =
 * Pull quotes are set a little larger than the text around them. In 2.96.21 they came out about five times its size on a desktop.
