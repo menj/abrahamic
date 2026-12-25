@@ -13,6 +13,10 @@ This file covers upgrade steps between releases, the planned roadmap, technical 
 
 ---
 
+## Upgrading from 2.96.21 to 2.96.22
+
+Replace the theme files. Nothing else to do.
+
 ## Upgrading from 2.96.20 to 2.96.21
 
 Replace the theme files. The seed version rises from 111 to 112, so the next admin page load adds a pull quote to each starter article you have not edited.

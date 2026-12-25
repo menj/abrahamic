@@ -2,6 +2,13 @@
 
 All notable changes to the Abrahamic theme are recorded here. The format follows Keep a Changelog, and the project uses Semantic Versioning. Version locations are listed in `ssot.md`, section 3.
 
+## [2.96.22] - 2026-12-25
+
+No feature removed, no identifier renamed. Seed version unchanged.
+
+### Fixed
+- Pull quotes rendered at about 97 pixels on a desktop and 57 on a phone, because the parent theme's size for the block was multiplied by the theme's own. `theme.json` now sets the block to the size of the text around it, and pull quotes render at about 23 and 20 pixels.
+
 ## [2.96.21] - 2026-12-24
 
 New pull quotes, at least one per article. Seed version 111 to 112. No feature removed, no identifier renamed.

@@ -432,7 +432,9 @@
       },
       "core/pullquote": {
         "typography": {
-          "fontWeight": "400"
+          "fontSize": "1em",
+          "fontWeight": "400",
+          "lineHeight": "1.55"
         }
       }
     }

@@ -3,7 +3,7 @@ Contributors: abrahamic
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.96.21
+Stable tag: 2.96.22
 Template: twentytwentyfive
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -223,6 +223,9 @@ The security tools keep two records in the database. The spam log holds the last
 The Theme Options screen remembers the last tab you opened in the browser's session storage. It is gone when the tab closes.
 
 == Upgrade Notice ==
+
+= 2.96.22 =
+Replace the theme files. Corrects the size of pull quotes, which were far too large in 2.96.21.
 
 = 2.96.21 =
 Replace the theme files. Articles gain a pull quote; starter items you edited keep your text.
@@ -670,6 +673,9 @@ Page and article addresses move into sections. Earlier addresses redirect automa
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way.
 
 == Changelog ==
+
+= 2.96.22 - 2026-12-25 =
+* Pull quotes are set a little larger than the text around them. In 2.96.21 they came out about five times its size on a desktop.
 
 = 2.96.21 - 2026-12-24 =
 * Pull quotes have a new look: italic between two gold lines, with a small diamond and the key phrase marked in gold, in your colour scheme.
