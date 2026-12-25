@@ -4,8 +4,8 @@ This file is authoritative for identity, naming, structure, design tokens, break
 
 | Field | Value |
 |---|---|
-| Current version | **2.96.21** |
-| Release date | 2026-12-24 |
+| Current version | **2.96.22** |
+| Release date | 2026-12-25 |
 | Status | Stable |
 
 ---
@@ -339,7 +339,7 @@ Topics are categories: they carry descriptions, appear as chips on listings and 
 | Header | `.abr-article-head` on `single.html`: a full-width dark panel carrying breadcrumbs, topics, title, standfirst, a short gold rule and the byline. The rule is a block sharing the measure with a 96px bar inside, so it starts on the text edge |
 | Opening letter | A raised initial on the first paragraph, with a gold hairline beneath. `::first-letter` accepts neither `transform` nor `clip-path`, so the diamond of the reference design is not attempted |
 | Section marks | A small gold diamond above each `h2` in an article, excluding the notes heading |
-| Pull quotes | The core Pullquote block: centred italic between two gold hairlines, a small open diamond on the upper one, no card and no quotation marks; the bold phrase keeps the regular weight over a soft gold marker. Starter articles carry a sentence chosen by hand, word for word from the body. An article without the block is given one at render time (`abr_article_add_pullquote()`): a sentence with bold text, else one from the second half; failing those, a shorter, longer or dependent sentence; never one with a quotation mark or colon. A text with no such sentence gets no pull quote |
+| Pull quotes | The core Pullquote block: centred italic between two gold hairlines, a small open diamond on the upper one, no card and no quotation marks; the bold phrase keeps the regular weight over a soft gold marker. `theme.json` sets the block to `1em`, because the parent theme sets it to its largest heading size and the sizes in `theme.css` multiply. Starter articles carry a sentence chosen by hand, word for word from the body. An article without the block is given one at render time (`abr_article_add_pullquote()`): a sentence with bold text, else one from the second half; failing those, a shorter, longer or dependent sentence; never one with a quotation mark or colon. A text with no such sentence gets no pull quote |
 | Quotations | The Quote block and `.abr-verse`: italic at 1.28em with a gold left rule |
 | Citation | `[abr_citation]` prints a bordered "Cite this page" box with title, site, year and address, and a Copy button handled in `theme.js` |
 | References | Two columns from 900px, with items kept whole |
